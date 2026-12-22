@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
-import Particle from "../Particle";
 import { useLanguage } from "../../context/LanguageContext";
 
 function Projects() {
@@ -12,50 +11,50 @@ function Projects() {
     {
       id: "conhesiclus",
       category: "web",
-      tags: ["React", "Node.js", "PostgreSQL", "TypeScript", "Next.js", "TailwindCSS"],
+      tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
       ghLink: "https://github.com/SamuelBarbosa1/ConheSiclus",
     },
     {
       id: "dayflow",
       category: "web",
-      tags: ["React Native", "Expo", "TypeScript", "Zustand"],
+      tags: ["React Native", "Expo", "TypeScript"],
       ghLink: "https://github.com/SamuelBarbosa1/DayFlow",
+    },
+    {
+      id: "filmes",
+      category: "backend",
+      tags: ["Go", "REST API"],
+      ghLink: "https://github.com/SamuelBarbosa1/filmesAPI",
+    },
+    {
+      id: "crypto",
+      category: "cyber",
+      tags: ["Go", "Security"],
+      ghLink: "https://github.com/SamuelBarbosa1/Criptografia",
     },
     {
       id: "osint",
       category: "cyber",
-      tags: ["Shell", "Linux", "OSINT", "Cybersecurity"],
+      tags: ["Shell", "Linux", "OSINT"],
       ghLink: "https://github.com/SamuelBarbosa1/painel-osint-full",
     },
     {
       id: "kali",
       category: "cyber",
-      tags: ["Kali Linux", "Shell Script", "Cybersecurity"],
+      tags: ["Kali Linux", "Shell Script"],
       ghLink: "https://github.com/SamuelBarbosa1/atualiza-o_kali-linux",
-    },
-    {
-      id: "crypto",
-      category: "cyber",
-      tags: ["Go", "Criptografia", "Security"],
-      ghLink: "https://github.com/SamuelBarbosa1/Criptografia",
-    },
-    {
-      id: "filmes",
-      category: "backend",
-      tags: ["Go", "Backend", "REST API"],
-      ghLink: "https://github.com/SamuelBarbosa1/filmesAPI",
     },
     {
       id: "gym",
       category: "web",
-      tags: ["React.js", "Frontend", "Web"],
+      tags: ["React", "Frontend"],
       ghLink: "https://github.com/SamuelBarbosa1/ObsidianGym",
       demoLink: "https://obsidian-gym.vercel.app/",
     },
     {
       id: "ensti",
       category: "web",
-      tags: ["HTML5", "CSS3", "JavaScript"],
+      tags: ["HTML", "CSS", "JavaScript"],
       ghLink: "https://github.com/SamuelBarbosa1/Ensti-TI",
       demoLink: "https://ensti-ti.vercel.app",
     },
@@ -73,57 +72,38 @@ function Projects() {
       : projectsData.filter((p) => p.category === filter);
 
   return (
-    <Container fluid className="project-section" id="projetos">
-      <Particle />
-      <Container>
-        <div className="section-comment">
-          <span>{t("projects.comment1")}</span>
-          <span>{t("projects.comment2")}</span>
+    <section className="min-section" id="projetos">
+      <Container className="min-container">
+        <div className="min-section-header">
+          <span className="min-section-num">{t("projects.num")}</span>
+          <h2 className="min-section-title">{t("projects.title")}</h2>
         </div>
 
-        <div className="text-center mb-4">
-          <h1 className="section-title">
-            Meus Projetos <span className="purple">{t("projects.titleColored")}</span>
-          </h1>
-          <p className="section-subtitle">
-            {t("projects.subtitle")}
-          </p>
+        <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+          <p className="min-section-lead mb-0">{t("projects.subtitle")}</p>
 
-          {/* Filter Buttons */}
-          <div className="d-flex justify-content-center flex-wrap gap-2 mt-4 mb-4">
-            <button
-              className={`filter-btn ${filter === "all" ? "active" : ""}`}
-              onClick={() => setFilter("all")}
-            >
-              {t("projects.filterAll")}
-            </button>
-            <button
-              className={`filter-btn ${filter === "cyber" ? "active" : ""}`}
-              onClick={() => setFilter("cyber")}
-            >
-              {t("projects.filterCyber")}
-            </button>
-            <button
-              className={`filter-btn ${filter === "backend" ? "active" : ""}`}
-              onClick={() => setFilter("backend")}
-            >
-              {t("projects.filterBackend")}
-            </button>
-            <button
-              className={`filter-btn ${filter === "web" ? "active" : ""}`}
-              onClick={() => setFilter("web")}
-            >
-              {t("projects.filterWeb")}
-            </button>
+          <div className="min-filter-group">
+            {[
+              { key: "all", label: t("projects.filterAll") },
+              { key: "web", label: t("projects.filterWeb") },
+              { key: "backend", label: t("projects.filterBackend") },
+              { key: "cyber", label: t("projects.filterCyber") },
+            ].map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                className={`min-filter-btn ${filter === item.key ? "active" : ""}`}
+                onClick={() => setFilter(item.key)}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        <Row
-          style={{ justifyContent: "center", paddingBottom: "10px" }}
-          className="g-4"
-        >
+        <Row className="g-3 text-start">
           {filteredProjects.map((project) => (
-            <Col md={4} key={project.id}>
+            <Col md={6} key={project.id}>
               <ProjectCard
                 title={project.title}
                 description={project.description}
@@ -135,18 +115,18 @@ function Projects() {
           ))}
         </Row>
 
-        <div className="text-center mt-4">
+        <div className="mt-4 text-start">
           <a
             href="https://github.com/SamuelBarbosa1"
             target="_blank"
             rel="noreferrer"
-            className="btn-cyber-ghost"
+            className="min-text-link"
           >
             {t("projects.moreGithub")}
           </a>
         </div>
       </Container>
-    </Container>
+    </section>
   );
 }
 
